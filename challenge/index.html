@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Tilt Up Challenge</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #122b57;
+      background: #bcf0ff;
+    }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    main {
+      width: 100%;
+      max-width: 420px;
+      box-sizing: border-box;
+      padding: 32px 24px;
+      background: #fff2d9;
+      border: 2px solid #e2b45a;
+      border-radius: 24px;
+      box-shadow: 0 9px 26px #234a6b30;
+      text-align: center;
+    }
+    h1 { margin: 0 0 14px; font-size: 2rem; }
+    p { line-height: 1.5; }
+    a {
+      display: block;
+      margin: 14px 0;
+      padding: 13px;
+      border-radius: 16px;
+      background: #086ee2;
+      color: white;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    a.secondary { background: #dceeff; color: #122b57; }
+    a[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tilt Up Challenge</h1>
+    <p id="intro">A friend challenged you to beat their climb.</p>
+    <a id="open" hidden>Open in Tilt Up</a>
+    <a class="secondary" href="https://play.google.com/store/apps/details?id=com.ramedusastudios.tiltup">Get Tilt Up</a>
+    <p id="hint">After installing, open this invite again.</p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const id = new URLSearchParams(location.search).get("id") || "";
+    const validId = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
+
+    if (validId) {
+      const open = document.getElementById("open");
+      const store = "https://play.google.com/store/apps/details?id=com.ramedusastudios.tiltup";
+
+      open.href = "intent://challenge/" + id
+        + "#Intent;scheme=com.ramedusastudios.tiltup"
+        + ";package=com.ramedusastudios.tiltup"
+        + ";S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+      open.hidden = false;
+
+      if (/Android/i.test(navigator.userAgent)) {
+        location.replace(store);
+      }
+    } else {
+      document.getElementById("intro").textContent = "This challenge link is incomplete.";
+      document.getElementById("hint").textContent = "Ask your friend to send the invite again.";
+    }
+  </script>
+</body>
+</html>
